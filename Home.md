@@ -1,11 +1,34 @@
 # driver_si4463 wiki
 
+Данная вики посвящена проекту ***driver_si4463***, реализующему драйвер Si4463 для микроконтроллеров STM32. С минимальными изменениями данный драйвер может быть портирован на другие платформы.
+
+## Используемые модули в тестовом проекте
+1. Модуль Si4463
+2. Отладочная плата STM32
+
 ## Ссылки для скачивания софта
 1. [EZRadio Software](http://www.silabs.com/support/resources.ct-software.p-wireless_proprietary_ezradio). Также доступна страница с актульным софтом [Wireless Development Suite](http://www.silabs.com/products/development-tools/software/wireless-development-suite)
 2. [SW4STM32](http://www.openstm32.org/Downloading+the+System+Workbench+for+STM32+installer) (необходима регистрация)
 3. [STM32 CubeMX](http://www.st.com/en/development-tools/stm32cubemx.html) (необходима регистрация)
 
-## Распиновка модуля Si4463
+## Модуль Si4463
+[Ссылка на продавца модуля](https://ru.aliexpress.com/item/2PC-Lot-Original-CDSENET-SI4463-E10-433MD-TH-433MHz-20dBm-Long-Range-1-8km-Wireless-Trasceiver/32800582627.html?spm=2114.13010608.0.0.CEgrgp)
+[Ссылка на скачивание даташита на модуль](http://www.cdebyte.com/en/product-view-news.aspx?id=118)
+
+### Характеристики модуля Si4463
+* Питание - 3.3 В
+* Частота кварца - 26 МГц
+
+## Отладочная плата STM32
+[Ссылка на продавца отладочной платы](https://ru.aliexpress.com/item/Cortex-M3-STM32F103C8T6-STM32-Development-Board-w-SWD-Socket-ST-LINK-V2-Programmer-Emulator/32495902134.html?spm=2114.13010608.0.0.LjvIbx)
+*Даташит на плату не обнаружен*
+
+### Характеристики отладочной платы STM32
+* Модель микроконтроллера -  STM32F103C8Tx
+* Питание - 3.3 В
+* Частота кварца - 8 МГц
+
+### Распиновка для тестового проекта
 Пины модуля нумеруются против часовой стрелки. Первый пин находится справа вверху.
 1. GND
 2. SDN
