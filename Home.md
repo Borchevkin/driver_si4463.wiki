@@ -1,7 +1,7 @@
 # driver_si4463 wiki
 
 ## Ссылки для скачивания софта
-1. [EZRadio Software](http://www.silabs.com/support/resources.ct-software.p-wireless_proprietary_ezradio)
+1. [EZRadio Software](http://www.silabs.com/support/resources.ct-software.p-wireless_proprietary_ezradio). Страница с актульным софтом [Wireless Development Suite](http://www.silabs.com/products/development-tools/software/wireless-development-suite)
 2. [SW4STM32](http://www.openstm32.org/Downloading+the+System+Workbench+for+STM32+installer) (необходима регистрация)
 3. [STM32 CubeMX](http://www.st.com/en/development-tools/stm32cubemx.html) (необходима регистрация)
 
