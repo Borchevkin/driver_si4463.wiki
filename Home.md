@@ -13,6 +13,7 @@
 
 ## Модуль Si4463
 [Ссылка на продавца модуля](https://ru.aliexpress.com/item/2PC-Lot-Original-CDSENET-SI4463-E10-433MD-TH-433MHz-20dBm-Long-Range-1-8km-Wireless-Trasceiver/32800582627.html?spm=2114.13010608.0.0.CEgrgp)
+
 [Ссылка на скачивание даташита на модуль](http://www.cdebyte.com/en/product-view-news.aspx?id=118)
 
 ### Характеристики модуля Si4463
@@ -21,6 +22,7 @@
 
 ## Отладочная плата STM32
 [Ссылка на продавца отладочной платы](https://ru.aliexpress.com/item/Cortex-M3-STM32F103C8T6-STM32-Development-Board-w-SWD-Socket-ST-LINK-V2-Programmer-Emulator/32495902134.html?spm=2114.13010608.0.0.LjvIbx)
+
 *Даташит на плату не обнаружен*
 
 ### Характеристики отладочной платы STM32
