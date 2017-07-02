@@ -39,9 +39,8 @@
 12. VCC
 
 ## Отладочная плата STM32
-[Ссылка на продавца отладочной платы](https://ru.aliexpress.com/item/Cortex-M3-STM32F103C8T6-STM32-Development-Board-w-SWD-Socket-ST-LINK-V2-Programmer-Emulator/32495902134.html?spm=2114.13010608.0.0.LjvIbx)
-
-*Даташит на плату не обнаружен*
+1. [Ссылка на продавца отладочной платы](https://ru.aliexpress.com/item/Cortex-M3-STM32F103C8T6-STM32-Development-Board-w-SWD-Socket-ST-LINK-V2-Programmer-Emulator/32495902134.html?spm=2114.13010608.0.0.LjvIbx)
+1. *Даташит на плату не обнаружен*
 
 ### Характеристики отладочной платы STM32
 * Модель микроконтроллера -  STM32F103C8Tx
