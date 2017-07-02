@@ -41,6 +41,7 @@
 ## Отладочная плата STM32
 1. [Ссылка на продавца отладочной платы](https://ru.aliexpress.com/item/Cortex-M3-STM32F103C8T6-STM32-Development-Board-w-SWD-Socket-ST-LINK-V2-Programmer-Emulator/32495902134.html?spm=2114.13010608.0.0.LjvIbx)
 1. *Даташит на плату не обнаружен*
+1. [Описание HAL STM32F10x](http://www.st.com/content/ccc/resource/technical/document/user_manual/72/52/cc/53/05/e3/4c/98/DM00154093.pdf/files/DM00154093.pdf/jcr:content/translations/en.DM00154093.pdf)
 
 ### Характеристики отладочной платы STM32
 * Модель микроконтроллера -  STM32F103C8Tx
