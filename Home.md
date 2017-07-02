@@ -12,9 +12,10 @@
 3. [STM32 CubeMX](http://www.st.com/en/development-tools/stm32cubemx.html) (необходима регистрация)
 
 ## Модуль Si4463
-[Ссылка на продавца модуля](https://ru.aliexpress.com/item/2PC-Lot-Original-CDSENET-SI4463-E10-433MD-TH-433MHz-20dBm-Long-Range-1-8km-Wireless-Trasceiver/32800582627.html?spm=2114.13010608.0.0.CEgrgp)
-
-[Ссылка на скачивание даташита на модуль](http://www.cdebyte.com/en/product-view-news.aspx?id=118)
+1. [Ссылка на продавца модуля](https://ru.aliexpress.com/item/2PC-Lot-Original-CDSENET-SI4463-E10-433MD-TH-433MHz-20dBm-Long-Range-1-8km-Wireless-Trasceiver/32800582627.html?spm=2114.13010608.0.0.CEgrgp)
+1. [Ссылка на скачивание даташита на модуль](http://www.cdebyte.com/en/product-view-news.aspx?id=118)
+1. [Даташит Si4463](https://www.silabs.com/documents/public/data-sheets/Si4464-63-61-60.pdf)
+1. [Описание API Si4463](http://community.silabs.com/mgrfq63796/attachments/mgrfq63796/BluetoothandWiFi/8086/1/Si446X%20API%20DESCRIPTIONS.pdf)
 
 ### Характеристики модуля Si4463
 * Питание - 3.3 В
