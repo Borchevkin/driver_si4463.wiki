@@ -16,6 +16,7 @@
 1. [Ссылка на скачивание даташита на модуль](http://www.cdebyte.com/en/product-view-news.aspx?id=118)
 1. [Даташит Si4463](https://www.silabs.com/documents/public/data-sheets/Si4464-63-61-60.pdf)
 1. [Описание API Si4463](http://community.silabs.com/mgrfq63796/attachments/mgrfq63796/BluetoothandWiFi/8086/1/Si446X%20API%20DESCRIPTIONS.pdf)
+1. [Руководство разработчика Si4463](http://www.silabs.com/documents/public/application-notes/AN633.pdf)
 
 ### Характеристики модуля Si4463
 * Питание - 3.3 В
