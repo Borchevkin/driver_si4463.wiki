@@ -36,7 +36,7 @@
 7. MISO
 8. SCK
 9. nIRQ
-10. GPIO1
+10. GPIO1. По умолчанию данный пин является CTS
 11. GPIO0
 12. VCC
 
