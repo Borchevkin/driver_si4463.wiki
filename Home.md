@@ -19,6 +19,7 @@
 1. [Описание API Si4463](http://community.silabs.com/mgrfq63796/attachments/mgrfq63796/BluetoothandWiFi/8086/1/Si446X%20API%20DESCRIPTIONS.pdf)
 1. [Руководство разработчика Si4463](http://www.silabs.com/documents/public/application-notes/AN633.pdf)
 1. [Si4463 Programmer's Guide](http://d1.amobbs.com/bbs_upload782111/files_52/ourdev_719804UMAFBO.pdf)
+1. [SI4463 Mathching RX](http://xhl.com.cn/upfile/Image/2012/3/20120324095839.pdf)
 
 ### Характеристики модуля Si4463
 * Питание - 3.3 В
