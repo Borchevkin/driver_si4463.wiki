@@ -129,7 +129,7 @@
 
 * `void DelayMS(uint32_t ms)` - задержка в миллисекундах. Обычно такая функция есть в HAL для выбранного микроконтроллера.
 
-### Инициализация драйвера
+### 4. Инициализация драйвера
 
 Перед стартом работы с драйвером необходимо провести его инициализацию функцией `void SI4463_Init(si4463_t * si4463)`:
 
@@ -156,7 +156,7 @@ SI4463_Init(&si4463);
 
 **На время инициализации Si4463 нужно отключить прерывания по пину nIRQ модуля или включить прерывание после инициализации с последующим вызовом** `SI4463_ClearAllInterrupts()`
 
-### Si4463 - реализация передачи данных
+### 5. Si4463 - реализация передачи данных
 
 Передача пакета данных происходит с помощью функции `SI4463_Transmit(&si4463, outgoingBuffer, RADIO_CONFIGURATION_DATA_RADIO_PACKET_LENGTH);`, где:
 
@@ -166,7 +166,7 @@ SI4463_Init(&si4463);
 
 * `RADIO_CONFIGURATION_DATA_RADIO_PACKET_LENGTH` - литерал, определяющий длину пакета. Задается в файле ***radio_config_Si4463.h***, генерируемом WDS, поэтому имя его и не изменено на более короткое. В демо проекте равен `7`.
 
-### Si4463 - реализация приема данных
+### 6. Si4463 - реализация приема данных
 
 Для начала приема необходимо очистить буфер приема и перевести Si4463 в режим приема:
 
@@ -197,10 +197,208 @@ SI4463_ClearRxFifo(&si4463);
 
 * `RADIO_CONFIGURATION_DATA_RADIO_PACKET_LENGTH` - литерал, определяющий длину пакета. Задается в файле ***radio_config_Si4463.h***, генерируемом WDS, поэтому имя его и не изменено на более короткое. В демо проекте равен `7`.
 
-### Переключение между режимами работы
+### 7. Переключение между режимами работы
 
 Обычно Si4463 конфигурируется таким образом, чтобы после получения/передачи пакета, он переходит в состояние *STANDBY*, т.е. режим приема/передачи нужно активировать заново, для чего и служат функции ```SI4463_StartRx``` и ```SI4463_StartTx```
 
+### 8. Обработка прерываний
+
+В вашем проекте также необходимо реализовать обработчик прерывания пина ***nIRQ***. 
+
+Логика работы с прерываниями следующая:
+
+1. Чтение прерываний с помощью функции ```void SI4463_GetInterrupts(si4463_t * si4463)```
+
+2. Обработка каждого прерывания. Состояния считанных прерываний хранятся внутри переменной типа `si4463_t` (см. ниже)
+
+3. Очистка всех прерываний с помощью функции `void SI4463_ClearAllInterrupts(si4463_t * si4463)`
+
+Пример обработки прерываний:
+
+```
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+  /* Prevent unused argument(s) compilation warning */
+  UNUSED(GPIO_Pin);
+
+  /* Clear incoming buffer */
+  memset(incomingBuffer, 0x00, RADIO_CONFIGURATION_DATA_RADIO_PACKET_LENGTH);
+
+  /* Get interrupts and work with it */
+  SI4463_GetInterrupts(&si4463);
+
+  /* Handling PH interrupts */
+  if (si4463.interrupts.filterMatch)
+  {
+	  /* Handling this interrupt here */
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.filterMatch = false;
+  }
+  if (si4463.interrupts.filterMiss)
+  {
+	  /* Handling this interrupt here */
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.filterMiss = false;
+  }
+  if (si4463.interrupts.packetSent)
+  {
+	  /* Handling this interrupt here */
+	  /* Clear TX FIFO */
+	  SI4463_ClearTxFifo(&si4463);
+
+	  /* Re-arm StartRX */
+	  SI4463_StartRx(&si4463, false, false, false);
+
+	  /*Toggle led for indication*/
+	  HAL_GPIO_TogglePin(LED_ONBOARD_GPIO_Port, LED_ONBOARD_Pin);
+
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.packetSent = false;
+  }
+  if (si4463.interrupts.packetRx)
+  {
+	  /* Handling this interrupt here */
+	  /* Get FIFO data */
+	  SI4463_ReadRxFifo(&si4463, incomingBuffer, RADIO_CONFIGURATION_DATA_RADIO_PACKET_LENGTH);
+	  /* Clear RX FIFO */
+	  SI4463_ClearRxFifo(&si4463);
+
+	  /* Start RX again.
+	   * It need because after successful receive a packet the chip change
+	   * state to READY.
+	   * There is re-armed mode for StartRx but it not correctly working */
+	  SI4463_StartRx(&si4463, false, false, false);
+
+	  /*Toggle led for indication*/
+	  HAL_GPIO_TogglePin(LED_ONBOARD_GPIO_Port, LED_ONBOARD_Pin);
+
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.packetRx = false;
+  }
+  if (si4463.interrupts.crcError)
+  {
+	  /* Handling this interrupt here */
+
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.crcError = false;
+  }
+  if (si4463.interrupts.txFifoAlmostEmpty)
+  {
+	  /* Handling this interrupt here */
+
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.txFifoAlmostEmpty = false;
+  }
+  if (si4463.interrupts.rxFifoAlmostFull)
+  {
+	  /* Handling this interrupt here */
+
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.rxFifoAlmostFull = false;
+  }
+
+  /* Handling Modem interrupts */
+  if (si4463.interrupts.postambleDetect)
+  {
+	  /* Handling this interrupt here */
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.postambleDetect = false;
+  }
+  if (si4463.interrupts.invalidSync)
+  {
+	  /* Handling this interrupt here */
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.invalidSync = false;
+  }
+  if (si4463.interrupts.rssiJump)
+  {
+	  /* Handling this interrupt here */
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.rssiJump = false;
+  }
+  if (si4463.interrupts.rssi)
+  {
+	  /* Handling this interrupt here */
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.rssi = false;
+  }
+  if (si4463.interrupts.invalidPreamble)
+  {
+	  /* Handling this interrupt here */
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.invalidPreamble = false;
+  }
+  if (si4463.interrupts.preambleDetect)
+  {
+	  /* Handling this interrupt here */
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.preambleDetect = false;
+  }
+  if (si4463.interrupts.syncDetect)
+  {
+	  /* Handling this interrupt here */
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.syncDetect = false;
+  }
+
+  /* Handling Chip interrupts */
+  if (si4463.interrupts.cal)
+  {
+	  /* Handling this interrupt here */
+	  SI4463_GetChipStatus(&si4463);
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.cal = false;
+  }
+  if (si4463.interrupts.fifoUnderflowOverflowError)
+  {
+	  /* Handling this interrupt here */
+	  /* Clear RX FIFO */
+	  SI4463_ClearRxFifo(&si4463);
+	  /* Claer Chip Status errors if exists */
+	  SI4463_GetChipStatus(&si4463);
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.fifoUnderflowOverflowError = false;
+  }
+  if (si4463.interrupts.stateChange)
+  {
+	  /* Handling this interrupt here */
+	  SI4463_GetChipStatus(&si4463);
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.stateChange = false;
+  }
+  if (si4463.interrupts.cmdError)
+  {
+	  /* Handling this interrupt here */
+	  SI4463_GetChipStatus(&si4463);
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.stateChange = false;
+  }
+  if (si4463.interrupts.chipReady)
+  {
+	  /* Handling this interrupt here */
+	  SI4463_GetChipStatus(&si4463);
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.chipReady = false;
+  }
+  if (si4463.interrupts.lowBatt)
+  {
+	  /* Handling this interrupt here */
+	  SI4463_GetChipStatus(&si4463);
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.lowBatt = false;
+  }
+  if (si4463.interrupts.wut)
+  {
+	  /* Handling this interrupt here */
+	  SI4463_GetChipStatus(&si4463);
+	  /* Following instruction only for add breakpoints. May be deleted */
+	  si4463.interrupts.wut = false;
+  }
+
+  /* Clear All interrupts before exit */
+  SI4463_ClearAllInterrupts(&si4463);
+}
+```
 
 ## Errata
 * При генерации проекта из STM32CubeMX, нельзя выбрать генерацию прерывания пина по заднему фронту (FALLING). Таким образом для всех пинов с генерацией прерывания по падающему фронту необходимо вручную заменить ***RISING*** на ***FALLING***
