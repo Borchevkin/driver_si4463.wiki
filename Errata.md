@@ -6,3 +6,9 @@
 
 * Proper startup sequence - [Silabs community](http://community.silabs.com/t5/Proprietary-Knowledge-Base/Si4x6x-C2A-Si4x55-C2A-startup-sequence/ta-p/194868)
 
+* If very often invokes SI4463_Transmit it will be lead to critical situation:
+- CTS stay always low
+- CTS not cleared by any command
+
+* There a some delay between sendings for each air speed which not lead to CTS go low forever. 
+
